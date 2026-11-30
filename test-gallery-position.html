@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery Position Test</title>
+  <style>
+    body { margin: 20px; font-family: monospace; }
+    #results { position: fixed; top: 10px; right: 10px; background: yellow; padding: 10px; z-index: 9999; }
+    button { margin: 5px; padding: 10px; }
+  </style>
+</head>
+<body>
+  <div id="results">
+    <h3>Test Results</h3>
+    <div id="measurements"></div>
+  </div>
+  
+  <h1>Gallery Position Tracking Test</h1>
+  <p>Click category buttons and watch the position measurements</p>
+  
+  <div style="margin-top: 500px;">
+    <!-- This simulates scrolling to the gallery section -->
+    <iframe src="/index.html" width="375" height="800" style="border: 2px solid red;"></iframe>
+  </div>
+  
+  <script>
+    function measureGallery() {
+      const iframe = document.querySelector('iframe');
+      if (!iframe || !iframe.contentWindow) return;
+      
+      try {
+        const doc = iframe.contentDocument || iframe.contentWindow.document;
+        const gallery = doc.querySelector('.accordion-gallery');
+        const filters = doc.getElementById('projectFilters');
+        
+        if (gallery) {
+          const rect = gallery.getBoundingClientRect();
+          const scrollX = doc.documentElement.scrollLeft || doc.body.scrollLeft;
+          const measurements = document.getElementById('measurements');
+          
+          measurements.innerHTML = `
+            <strong>Gallery Position:</strong><br>
+            Left: ${rect.left.toFixed(2)}px<br>
+            Width: ${rect.width.toFixed(2)}px<br>
+            Document ScrollX: ${scrollX}px<br>
+            <br>
+            ${filters ? `Filters ScrollLeft: ${filters.scrollLeft.toFixed(2)}px` : ''}
+          `;
+        }
+      } catch (e) {
+        console.error('Cannot access iframe:', e);
+      }
+    }
+    
+    // Measure every second
+    setInterval(measureGallery, 500);
+    
+    // Measure on iframe load
+    document.querySelector('iframe').addEventListener('load', () => {
+      setTimeout(measureGallery, 1000);
+    });
+  </script>
+</body>
+</html>

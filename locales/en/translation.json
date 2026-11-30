@@ -1,0 +1,602 @@
+{
+  "global": {
+    "brand": {
+      "name": "Klaproos Interieur",
+      "tagline": "Tactile & Architectural Interiors"
+    },
+    "nav": {
+      "home": "Home",
+      "work": "Work",
+      "services": "Services",
+      "about": "About Us",
+      "furniture": "Furniture",
+      "process": "Process",
+      "studio": "Studio",
+      "skipToContent": "Skip to content",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "cta": {
+      "viewGallery": "VIEW OUR GALLERY",
+      "requestConsultation": "REQUEST A CONSULTATION",
+      "explorServices": "Explore Services",
+      "returnHome": "Return Home"
+    },
+    "footer": {
+      "description": "Interior design and consultation shaped around your space, lifestyle and personal taste.",
+      "copyright": "© 2026 Klaproos Interieur · All rights reserved.",
+      "studio": "Studio",
+      "explore": "Explore",
+      "links": {
+        "about": "About Klaproos",
+        "services": "Services",
+        "howWeWork": "How We Work",
+        "gallery": "Gallery",
+        "inspiration": "Interior Inspiration",
+        "consultation": "Consultation"
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "INTERIOR DESIGN & CONSULTATION",
+      "h1": "Interiors<br>designed for<br>the way you live.",
+      "subheadline": "Thoughtful interior design and consultation, shaped around your space, lifestyle, and personal taste.",
+      "featuredService": {
+        "label": "FEATURED SERVICE",
+        "title": "Signature Home",
+        "description": "Full-home premium interior design"
+      }
+    },
+    "manifesto": {
+      "eyebrow": "THE STUDIO",
+      "lead": "Design that begins with how you live.",
+      "body": "Klaproos Interieur creates thoughtful interiors shaped around the people, spaces and everyday routines that make a home feel personal. From focused interior advice to complete home design, we create considered solutions for the way you actually live."
+    },
+    "work": {
+      "eyebrow": "INTERIOR INSPIRATION",
+      "title": "Spaces, room by room",
+      "filters": {
+        "all": "All",
+        "living": "Living",
+        "kitchen": "Kitchen",
+        "bedroom": "Bedroom",
+        "bath": "Bath",
+        "workspace": "Workspace"
+      },
+      "emptyState": "No projects in this room yet — check back soon.",
+      "projects": {
+        "project1": {
+          "number": "No. 01",
+          "name": "Modern Living",
+          "meta": "Full-home interior",
+          "tag": "Living",
+          "alt": "Living room with oak paneling, bouclé sofa and large linen curtain"
+        },
+        "project2": {
+          "number": "No. 02",
+          "name": "Green Kitchen",
+          "meta": "Kitchen renovation",
+          "tag": "Kitchen",
+          "alt": "Kitchen with pale green cabinets, polished marble countertop and brass fixtures"
+        },
+        "project3": {
+          "number": "No. 03",
+          "name": "Coastal Retreat",
+          "meta": "Coastal bedroom suite",
+          "tag": "Bedroom",
+          "alt": "Bedroom with low walnut bed, layered wool bedding and soft morning light"
+        },
+        "project4": {
+          "number": "No. 04",
+          "name": "Travertine Bath",
+          "meta": "Ensuite renovation",
+          "tag": "Bath",
+          "alt": "Bathroom clad with travertine with freestanding stone basin and brass fittings"
+        },
+        "project5": {
+          "number": "No. 05",
+          "name": "Fjord Dining Room",
+          "meta": "Dining & entertaining",
+          "tag": "Living",
+          "alt": "Fjord dining room with solid oak table, spindle chairs and sculptural paper pendant"
+        },
+        "project6": {
+          "number": "No. 06",
+          "name": "Studio Loft",
+          "meta": "Home workspace",
+          "tag": "Workspace",
+          "alt": "Home studio loft with built-in oak shelving and long shared desk"
+        }
+      }
+    },
+    "furniture": {
+      "eyebrow": "DESIGN & DETAIL",
+      "title": "Furniture and materials, thoughtfully considered",
+      "lead": "Furniture, finishes and materials are selected as part of the wider interior concept, creating a balanced result that feels natural to the space and personal to the people who live in it.",
+      "controls": {
+        "previous": "Previous furniture",
+        "next": "Next furniture"
+      },
+      "products": {
+        "product1": {
+          "category": "Seating",
+          "name": "Fold Sofa · 3-seat",
+          "materials": "Solid oak · pure-wool bouclé",
+          "price": "€3,240",
+          "cta": "Enquire",
+          "alt": "The Fold three-seat sofa in oatmeal wool with solid oak base"
+        },
+        "product2": {
+          "category": "Seating",
+          "name": "Spindle Lounge Chair",
+          "materials": "Oiled oak · paper-cord seat",
+          "price": "€1,180",
+          "cta": "Enquire",
+          "alt": "The Spindle lounge chair in oiled oak with woven paper cord seat"
+        },
+        "product3": {
+          "category": "Lighting",
+          "name": "Halo Floor Lamp",
+          "materials": "Brushed brass · linen shade",
+          "price": "€680",
+          "cta": "Enquire",
+          "alt": "The Halo floor lamp with brushed brass stem and linen shade"
+        },
+        "product4": {
+          "category": "Tables",
+          "name": "Plank Dining Table",
+          "materials": "Solid oak · seats six to eight",
+          "price": "€2,460",
+          "cta": "Enquire",
+          "alt": "The Plank dining table in solid oak with tapered legs"
+        }
+      }
+    },
+    "process": {
+      "eyebrow": "HOW WE WORK",
+      "title": "A considered approach, from first conversation to final result.",
+      "lead": "Every project begins with understanding your space, needs and goals. The exact process depends on the service you choose, from focused advice to complete interior design and purchasing support.",
+      "steps": {
+        "step1": {
+          "number": "01",
+          "title": "Consultation & Brief",
+          "description": "We begin by understanding your space, lifestyle, preferences and goals, then clarify the scope of the service that best fits your project."
+        },
+        "step2": {
+          "number": "02",
+          "title": "Concept & Design",
+          "description": "Depending on your package, we develop the design direction, layout, colors, materials, furniture, lighting and 3D visuals needed to bring the concept together."
+        },
+        "step3": {
+          "number": "03",
+          "title": "Selection & Purchasing",
+          "description": "For packages that include shopping support, we develop the product selection, shopping list and purchasing guidance, with full purchase management available through Design & Shop and Signature Home."
+        },
+        "step4": {
+          "number": "04",
+          "title": "Final Styling",
+          "description": "Where included in the selected service, we coordinate the final stages of the project and bring the chosen furniture, lighting and details together into a cohesive interior."
+        }
+      }
+    },
+    "studio": {
+      "eyebrow": "THE DESIGNER",
+      "title": "Led by Marit Sørensen",
+      "body": "With years of experience creating considered residential interiors, Marit approaches each project as a collaboration between architecture, materiality and the rhythms of daily life. Based in the Netherlands, the studio works with clients who value craft, natural materials and spaces designed around how they actually live."
+    },
+    "contact": {
+      "eyebrow": "GET IN TOUCH",
+      "title": "Start your project",
+      "lead": "Whether you need focused advice for a single room or complete home interior design, we're here to help. Reach out to discuss your project and explore which service fits your needs.",
+      "gateway": {
+        "note": "For detailed project inquiries, use our consultation request form to share your vision, space details and preferred service tier.",
+        "cta": "START YOUR REQUEST"
+      }
+    }
+  },
+  "services": {
+    "hero": {
+      "title": "Seven disciplines of spatial refinement, from single consultations to turnkey heritage ateliers.",
+      "description": "Klaproos Interieur approaches every Dutch residence as a living composition. Here we present our complete seven-tier services catalog, formulated with transparent scopes, dedicated client procurement pathways, and uncompromising attention to material warmth.",
+      "stats": {
+        "tiers": "Curated Tiers",
+        "practice": "Wide Practice"
+      }
+    },
+    "service01": {
+      "edition": "01 · Virtual Advisory",
+      "title": "Online Interior Advice",
+      "subtitle": "For clients who require expert guidance and will handle purchasing and execution independently.",
+      "description": "Virtual consultation formulated for clients worldwide or across the Netherlands seeking acute spatial orientation. We unpack awkward angles, clarify circulation, and compile a cohesive aesthetic baseline entirely through structured digital collaboration.",
+      "includedLabel": "What is Included",
+      "includedCount": "/ 08 Deliverables",
+      "included": [
+        "Online consultation video session",
+        "Review of spatial photos and floor plans",
+        "Exploration of desired aesthetic and style",
+        "Cohesive color palette recommendations",
+        "Furniture and decor suggestions",
+        "Architectural lighting advice",
+        "Wall finishes and mineral material guidance",
+        "Detailed post-session summary dossier and action plan"
+      ],
+      "notIncludedLabel": "What is NOT Included in Edition 01",
+      "notIncluded": [
+        "3D photorealistic renderings",
+        "Product shopping lists",
+        "Procurement and direct purchasing",
+        "On-site execution and installation"
+      ],
+      "format": {
+        "title": "Format & Engagement",
+        "description": "60-minute recorded video session accompanied by our comprehensive Atelier Digital Folio delivered within 5 business days.",
+        "location": "ONLINE • NATIONWIDE / GLOBAL"
+      },
+      "imageCaption": {
+        "label": "Fig. 01 · Digital Materiality & Curation",
+        "note": "Virtual Advisory"
+      },
+      "imageAlt": "Online Interior Advice — Material curation and consultation with Klaproos Interieur logo"
+    },
+    "service02": {
+      "edition": "02 · On-Site Advisory",
+      "title": "Home Visit Advice",
+      "subtitle": "For clients who prefer an in-person diagnostic within their residence.",
+      "description": "An intimate, sensory walk-through inside your home. We evaluate authentic daylight fall, assess historic or modern architectural proportions, test material swatches directly in your natural illumination, and formulate an immediate tactical path forward.",
+      "includedLabel": "What is Included",
+      "includedCount": "/ 09 Deliverables",
+      "included": [
+        "90–120 minute in-home walkthrough & consultation",
+        "Thorough assessment of natural light, spatial flow & dimensions",
+        "Deep dive into lifestyle routines and functional requirements",
+        "Curated layout and spatial planning suggestions",
+        "Harmonious color scheme formulation",
+        "Bespoke furniture and decorative styling direction",
+        "Atmospheric lighting layout proposals",
+        "Mineral finishes and tactile material guidance",
+        "Comprehensive post-visit advisory report & actionable findings"
+      ],
+      "notIncludedLabel": "What is NOT Included in Edition 02",
+      "notIncluded": [
+        "3D spatial visualizations",
+        "Itemized procurement shopping lists",
+        "Product purchasing service",
+        "Construction and trade execution"
+      ],
+      "format": {
+        "title": "Location Coverage",
+        "description": "Professional interior design services for residential projects.",
+        "location": "NETHERLANDS-BASED PRACTICE"
+      },
+      "imageCaption": {
+        "label": "Fig. 02 · Architectural Spatial Diagnostic",
+        "note": "On-Site Walkthrough"
+      },
+      "imageAlt": "Home Visit Advice — Spatial diagnostic consultation with Klaproos Interieur logo"
+    },
+    "service03": {
+      "edition": "03 · Focused Room Design",
+      "title": "Room Refresh",
+      "subtitle": "For clients seeking professional design for a single room without construction work.",
+      "description": "Concentrated design intervention for one defined space. We craft a complete aesthetic and functional refresh through refined furniture selection, atmospheric lighting, harmonized color and carefully chosen decorative details that elevate the room's character.",
+      "includedLabel": "What is Included",
+      "includedCount": "/ 10 Deliverables",
+      "included": [
+        "Initial in-home consultation and space assessment",
+        "Mood board and design direction presentation",
+        "Detailed floor plan with furniture placement",
+        "Curated furniture and lighting recommendations",
+        "Color palette and material selections",
+        "Window treatment and textile guidance",
+        "Decorative styling and accessories plan",
+        "Product sourcing list with purchasing links",
+        "2D visual layout rendering",
+        "Final design presentation and implementation guide"
+      ],
+      "notIncludedLabel": "What is NOT Included in Edition 03",
+      "notIncluded": [
+        "Structural or architectural changes",
+        "Direct product purchasing or procurement",
+        "Installation or styling services",
+        "Multiple room designs"
+      ],
+      "format": {
+        "title": "Service Scope",
+        "description": "Complete design concept for one room with professional guidance through selection and planning.",
+        "location": "NETHERLANDS-BASED · SINGLE ROOM"
+      },
+      "imageCaption": {
+        "label": "Fig. 03 · Concentrated Spatial Intervention",
+        "note": "Focused Room Design"
+      },
+      "imageAlt": "Room Refresh — Focused interior design for a single space"
+    },
+    "service04": {
+      "edition": "04 · Comprehensive Room Design",
+      "title": "Complete Room",
+      "subtitle": "For clients who want full design service including 3D visualization and detailed specifications.",
+      "description": "Total design development for a single room with architectural precision. We deliver photorealistic 3D renderings, exact specifications, technical drawings and complete procurement guidance to ensure every material, finish and furnishing aligns with the intended vision.",
+      "includedLabel": "What is Included",
+      "includedCount": "/ 12 Deliverables",
+      "included": [
+        "Extended in-home consultation and lifestyle analysis",
+        "Architectural floor plan with electrical and lighting layout",
+        "Full 3D photorealistic renderings (multiple views)",
+        "Detailed material and finish specifications",
+        "Complete furniture, lighting and fixture selections",
+        "Custom color formulation and paint specifications",
+        "Window treatment design and fabric selections",
+        "Comprehensive product sourcing with specifications",
+        "Technical drawings for any built-in elements",
+        "Contractor coordination guidance (if applicable)",
+        "Final design book with all specifications",
+        "Implementation timeline and project roadmap"
+      ],
+      "notIncludedLabel": "What is NOT Included in Edition 04",
+      "notIncluded": [
+        "Direct product purchasing management",
+        "On-site installation or project management",
+        "Construction trade execution",
+        "Design for multiple rooms"
+      ],
+      "format": {
+        "title": "Comprehensive Design Service",
+        "description": "Full architectural interior design for one room with 3D visualization and complete technical documentation.",
+        "location": "NETHERLANDS · SINGLE ROOM · 3D RENDERS"
+      },
+      "imageCaption": {
+        "label": "Fig. 04 · Total Room Design Development",
+        "note": "Complete Room Design"
+      },
+      "imageAlt": "Complete Room — Full interior design with 3D visualization"
+    },
+    "service05": {
+      "edition": "05 · Multi-Room Design",
+      "title": "Whole Home",
+      "subtitle": "For clients seeking cohesive design across all primary living spaces in their home.",
+      "description": "Integrated design for your entire home's interior, creating a unified aesthetic language that flows naturally from room to room. We develop a complete material palette, furniture plan and lighting strategy that respects each space's function while maintaining visual harmony throughout.",
+      "includedLabel": "What is Included",
+      "includedCount": "/ 14 Deliverables",
+      "included": [
+        "Comprehensive whole-home consultation and walkthrough",
+        "Architectural floor plans for all included rooms",
+        "Unified design concept and material palette",
+        "3D photorealistic renderings (key spaces)",
+        "Complete furniture and lighting plan for entire home",
+        "Detailed finish specifications (flooring, walls, ceilings)",
+        "Color strategy and paint specifications throughout",
+        "Window treatments and textile selections for all rooms",
+        "Complete product sourcing with specifications",
+        "Kitchen and bathroom design (layout and finishes)",
+        "Custom millwork and built-in recommendations",
+        "Contractor coordination and specification guidance",
+        "Master design book with full documentation",
+        "Phased implementation timeline and budget guidance"
+      ],
+      "notIncludedLabel": "What is NOT Included in Edition 05",
+      "notIncluded": [
+        "Direct product purchasing and procurement management",
+        "On-site project management or installation",
+        "Trade execution or construction oversight"
+      ],
+      "format": {
+        "title": "Whole-Home Design Service",
+        "description": "Comprehensive interior design for all primary living spaces with cohesive material strategy and 3D visualization.",
+        "location": "NETHERLANDS · FULL HOME · 3D RENDERS"
+      },
+      "imageCaption": {
+        "label": "Fig. 05 · Unified Home Design Strategy",
+        "note": "Whole Home Design"
+      },
+      "imageAlt": "Whole Home — Complete multi-room interior design"
+    },
+    "service06": {
+      "edition": "06 · Design with Procurement",
+      "title": "Design & Shop",
+      "subtitle": "For clients who want design expertise plus complete purchasing and procurement support.",
+      "description": "Full interior design service with hands-on purchasing management. We not only create the complete design vision but also handle all product sourcing, ordering, delivery coordination and quality control, ensuring every piece arrives as specified and on schedule.",
+      "includedLabel": "What is Included",
+      "includedCount": "/ 16 Deliverables",
+      "included": [
+        "Everything included in Whole Home service",
+        "Complete procurement and purchasing management",
+        "Direct product ordering on client's behalf",
+        "Supplier and vendor coordination",
+        "Delivery scheduling and logistics management",
+        "Quality control and product inspection",
+        "Returns and exchange management if needed",
+        "Budget tracking and expense reporting",
+        "Trade discount access where available",
+        "Furniture assembly coordination",
+        "Detailed product delivery timeline",
+        "Final procurement summary and receipts",
+        "Post-delivery support and issue resolution",
+        "Warranty and care documentation organization",
+        "Ongoing design support during installation",
+        "Final walkthrough and styling recommendations"
+      ],
+      "notIncludedLabel": "What is NOT Included in Edition 06",
+      "notIncluded": [
+        "On-site installation and hands-on styling",
+        "Construction trade management",
+        "Ongoing post-project design services"
+      ],
+      "format": {
+        "title": "Design + Procurement Service",
+        "description": "Complete interior design with full purchasing management, delivery coordination and quality control.",
+        "location": "NETHERLANDS · FULL SERVICE · PROCUREMENT"
+      },
+      "imageCaption": {
+        "label": "Fig. 06 · Design with Purchase Management",
+        "note": "Design & Shop"
+      },
+      "imageAlt": "Design & Shop — Interior design with complete procurement service"
+    },
+    "service07": {
+      "edition": "07 · Turnkey Interior",
+      "title": "Signature Home",
+      "subtitle": "For clients seeking a completely managed, white-glove interior design experience from concept to installation.",
+      "description": "Our most comprehensive offering. We provide end-to-end interior design with complete project management, procurement, installation oversight and final styling. From the first consultation to the moment you walk into your finished home, every detail is orchestrated with precision and care.",
+      "includedLabel": "What is Included",
+      "includedCount": "/ 20 Deliverables",
+      "included": [
+        "Everything included in Design & Shop service",
+        "Complete on-site project management",
+        "Contractor and trade coordination and oversight",
+        "Construction timeline management",
+        "Regular site visits and progress documentation",
+        "Quality control throughout installation phase",
+        "Problem-solving and on-site design decisions",
+        "Final installation and styling",
+        "Professional art and accessory placement",
+        "Complete home styling with decorative elements",
+        "Photography coordination (if desired)",
+        "Final reveal and walkthrough",
+        "Comprehensive care and maintenance guide",
+        "Warranty and supplier contact documentation",
+        "Post-completion support (30 days)",
+        "Seasonal refresh consultation (optional add-on)",
+        "Priority access for future projects",
+        "Complete project archive and documentation",
+        "Personalized home manual",
+        "White-glove client experience throughout"
+      ],
+      "notIncludedLabel": "What is NOT Included in Edition 07",
+      "notIncluded": [
+        "Structural engineering or architectural design",
+        "Building permits and regulatory approvals (coordinated but billed separately)",
+        "Major construction work (coordinated with trades)"
+      ],
+      "format": {
+        "title": "Turnkey Interior Service",
+        "description": "White-glove interior design with complete project management, procurement, installation and styling from concept to completion.",
+        "location": "NETHERLANDS · TURNKEY · FULL SERVICE"
+      },
+      "imageCaption": {
+        "label": "Fig. 07 · Complete Turnkey Experience",
+        "note": "Signature Home"
+      },
+      "imageAlt": "Signature Home — Turnkey interior design with complete project management"
+    },
+    "cta": "REQUEST A CONSULTATION"
+  },
+  "consultation": {
+    "header": {
+      "eyebrow": "START A PROJECT",
+      "title": "Tell us about your project",
+      "lead": "Share a few details about your space, needs and preferred service. We will review your request and contact you to discuss the next step."
+    },
+    "form": {
+      "clientInfo": {
+        "legend": "Client Information",
+        "name": {
+          "label": "Full Name",
+          "placeholder": "Your name",
+          "required": true
+        },
+        "phone": {
+          "label": "Phone Number",
+          "placeholder": "+31 6 12345678",
+          "required": true
+        },
+        "email": {
+          "label": "Email Address",
+          "placeholder": "you@example.com",
+          "required": true
+        },
+        "service": {
+          "label": "Service Type",
+          "placeholder": "Select a service…",
+          "required": true,
+          "options": [
+            "Online Interior Advice",
+            "Home Visit Advice",
+            "Room Refresh",
+            "Complete Room",
+            "Whole Home",
+            "Design & Shop",
+            "Signature Home"
+          ]
+        },
+        "contactMethod": {
+          "label": "Preferred Contact Method",
+          "options": {
+            "none": "No preference",
+            "email": "Email",
+            "phone": "Phone Call",
+            "whatsapp": "WhatsApp"
+          }
+        }
+      },
+      "projectDetails": {
+        "legend": "Project Details",
+        "description": {
+          "label": "Project / Space Description",
+          "placeholder": "Tell us about the space, the rooms involved, your style preferences, and what you hope to achieve.",
+          "required": true
+        },
+        "budget": {
+          "label": "Approximate Budget",
+          "options": {
+            "none": "Prefer not to say",
+            "under10k": "Under €10,000",
+            "10k25k": "€10,000 – €25,000",
+            "25k50k": "€25,000 – €50,000",
+            "50k100k": "€50,000 – €100,000",
+            "100kplus": "€100,000+"
+          }
+        },
+        "timing": {
+          "label": "Preferred Start / Timing",
+          "options": {
+            "notSure": "Not sure yet",
+            "immediate": "Ready to start immediately",
+            "1to3months": "Within 1-3 months",
+            "3to6months": "Within 3-6 months",
+            "6plusMonths": "6+ months",
+            "planning": "Just planning / exploring"
+          }
+        },
+        "notes": {
+          "label": "Additional Notes",
+          "placeholder": "Any additional information that might help us understand your project better."
+        }
+      },
+      "privacy": "By submitting this form, you agree that Klaproos Interieur may use your details to respond to your consultation request. We never share your information.",
+      "submit": "Send Request",
+      "submitting": "Sending…",
+      "required": "*",
+      "requiredLabel": "required",
+      "charCount": "0 / 3000"
+    },
+    "success": {
+      "title": "Request Received",
+      "message": "Thank you. Your consultation request has been successfully submitted. We'll review your request and get back to you soon.",
+      "returnHome": "Return Home",
+      "exploreServices": "Explore Services"
+    },
+    "errors": {
+      "generic": "Something went wrong",
+      "required": "This field is required",
+      "email": "Please enter a valid email address",
+      "phone": "Please enter a valid phone number",
+      "minLength": "Please provide more detail",
+      "turnstile": "Please complete the security check"
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "Klaproos Interieur — Interior Design & Furniture Studio",
+      "description": "Klaproos Interieur is an interior design and furniture studio creating warm, tactile, architectural homes. From complete home interiors to custom furniture."
+    },
+    "services": {
+      "title": "Services — Klaproos Interieur | Interior Design Netherlands",
+      "description": "Discover our 7 interior design services: from online advice to complete home interiors. Professional interior design services across the Netherlands."
+    },
+    "consultation": {
+      "title": "Request a Consultation — Klaproos Interieur",
+      "description": "Tell us about your interior project. Request a consultation with Klaproos Interieur — professional interior design services."
+    }
+  }
+}

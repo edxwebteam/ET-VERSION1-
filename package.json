@@ -1,0 +1,30 @@
+{
+  "name": "klaproos-interieur",
+  "version": "1.0.0",
+  "description": "Klaproos Interieur - Interior Design & Consultation Website with Google AI Studio",
+  "type": "module",
+  "scripts": {
+    "dev": "PORT=3000 node server.js",
+    "dev:pages": "wrangler pages dev dist --port=3000",
+    "start": "node server.js",
+    "db:seed": "node server/seed.js",
+    "build": "node --check server.js && node --check server/compression.js && node --check server/db.js && node --check server/seed.js && node --check server/auth.js && node --check server/uploads.js && node --check server/reviews-router.js && node --check js/reviews.js && node --check admin/admin.js",
+    "deploy": "wrangler pages deploy dist --project-name=klaproos-interieur --branch=main",
+    "deploy:pages": "wrangler pages deploy dist --project-name=klaproos-interieur --branch=main",
+    "lint": "node --check server.js && node --check server/compression.js && node --check server/db.js && node --check server/seed.js && node --check server/auth.js && node --check server/uploads.js && node --check server/reviews-router.js && node --check js/reviews.js && node --check admin/admin.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "sharp": "^0.35.5",
+    "tailwindcss": "3.4.17",
+    "terser": "^5.51.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

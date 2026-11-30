@@ -1,0 +1,212 @@
+{
+  "global": {
+    "brand": {
+      "name": "Klaproos Interieur",
+      "tagline": "Tactiel & Architecturaal Interieur"
+    },
+    "nav": {
+      "home": "Home",
+      "work": "Work",
+      "services": "Diensten",
+      "about": "Over Ons",
+      "furniture": "Meubels",
+      "process": "Proces",
+      "studio": "Studio",
+      "skipToContent": "Ga naar inhoud",
+      "openMenu": "Menu openen",
+      "closeMenu": "Menu sluiten"
+    },
+    "cta": {
+      "viewGallery": "BEKIJK ONZE GALLERIJ",
+      "requestConsultation": "VRAAG EEN ADVIESGESPREK AAN",
+      "explorServices": "Ontdek Diensten",
+      "returnHome": "Terug naar Home"
+    },
+    "footer": {
+      "description": "Interieur ontwerp en advies afgestemd op uw ruimte, levensstijl en persoonlijke smaak.",
+      "copyright": "© 2026 Klaproos Interieur · Alle rechten voorbehouden.",
+      "studio": "Studio",
+      "explore": "Ontdekken",
+      "links": {
+        "about": "Over Klaproos",
+        "services": "Diensten",
+        "howWeWork": "Hoe Wij Werken",
+        "gallery": "Galerij",
+        "inspiration": "Interieur Inspiratie",
+        "consultation": "Adviesgesprek"
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "INTERIEUR ONTWERP & ADVIES",
+      "h1": "Interieurs<br>ontworpen voor<br>de manier waarop u leeft.",
+      "subheadline": "Doordacht interieur ontwerp en advies, afgestemd op uw ruimte, levensstijl en persoonlijke smaak.",
+      "featuredService": {
+        "label": "UITGELICHTE DIENST",
+        "title": "Signature Home",
+        "description": "Premium interieur ontwerp voor het hele huis"
+      }
+    },
+    "manifesto": {
+      "eyebrow": "HET ATELIER",
+      "lead": "Ontwerp dat begint bij hoe u leeft.",
+      "body": "Klaproos Interieur creëert doordachte interieurs gevormd rond de mensen, ruimtes en dagelijkse routines die een huis persoonlijk maken. Van gericht interieuradvies tot compleet woningontwerp, wij creëren overwogen oplossingen voor de manier waarop u daadwerkelijk leeft."
+    },
+    "work": {
+      "eyebrow": "INTERIEUR INSPIRATIE",
+      "title": "Ruimtes, kamer voor kamer",
+      "filters": {
+        "all": "Alles",
+        "living": "Woonkamer",
+        "kitchen": "Keuken",
+        "bedroom": "Slaapkamer",
+        "bath": "Badkamer",
+        "workspace": "Werkruimte"
+      },
+      "emptyState": "Nog geen projecten in deze kamer — kom binnenkort terug.",
+      "projects": {
+        "project1": {
+          "number": "No. 01",
+          "name": "Modern Living",
+          "meta": "Volledig huis interieur",
+          "tag": "Woonkamer",
+          "alt": "Woonkamer met eiken lambrisering, bouclé bank en groot linnen gordijn"
+        },
+        "project2": {
+          "number": "No. 02",
+          "name": "Green Kitchen",
+          "meta": "Keukenrenovatie",
+          "tag": "Keuken",
+          "alt": "Keuken met lichtgroene kasten, gepolijst marmeren werkblad en koperen kranen"
+        },
+        "project3": {
+          "number": "No. 03",
+          "name": "Coastal Retreat",
+          "meta": "Kustslaa pkamersuite",
+          "tag": "Slaapkamer",
+          "alt": "Slaapkamer met laag walnotenhouten bed, gelaagd wollen beddengoed en zacht ochtendlicht"
+        },
+        "project4": {
+          "number": "No. 04",
+          "name": "Travertine Bath",
+          "meta": "Ensuite renovatie",
+          "tag": "Badkamer",
+          "alt": "Badkamer bekleed met travertijn met vrijstaand stenen wastafel en koperen fittingen"
+        },
+        "project5": {
+          "number": "No. 05",
+          "name": "Fjord Dining Room",
+          "meta": "Eetkamer & entertainment",
+          "tag": "Woonkamer",
+          "alt": "Fjord eetkamer met massief eiken tafel, spijlenstoelen en sculpturaal papieren hanglamp"
+        },
+        "project6": {
+          "number": "No. 06",
+          "name": "Studio Loft",
+          "meta": "Thuiswerkplek",
+          "tag": "Werkruimte",
+          "alt": "Thuisstudio loft met ingebouwde eiken planken en lang gedeeld bureau"
+        }
+      }
+    },
+    "furniture": {
+      "eyebrow": "ONTWERP & DETAIL",
+      "title": "Meubels en materialen, zorgvuldig overwogen",
+      "lead": "Meubels, afwerkingen en materialen worden geselecteerd als onderdeel van het bredere interieurconcept, waardoor een evenwichtig resultaat ontstaat dat natuurlijk aanvoelt bij de ruimte en persoonlijk bij de mensen die erin wonen.",
+      "controls": {
+        "previous": "Vorige meubels",
+        "next": "Volgende meubels"
+      },
+      "products": {
+        "product1": {
+          "category": "Zitmeubelen",
+          "name": "Fold Bank · 3-zits",
+          "materials": "Massief eikenhout · pure wollen bouclé",
+          "price": "€3.240",
+          "cta": "Informeer",
+          "alt": "De Fold driezitsbank in haverkleurige wol met massief eiken onderstel"
+        },
+        "product2": {
+          "category": "Zitmeubelen",
+          "name": "Spindle Lounge Stoel",
+          "materials": "Geolied eikenhout · papieren koord zitting",
+          "price": "€1.180",
+          "cta": "Informeer",
+          "alt": "De Spindle loungestoel in geolied eikenhout met gevlochten papieren koord zitting"
+        },
+        "product3": {
+          "category": "Verlichting",
+          "name": "Halo Staande Lamp",
+          "materials": "Geborsteld messing · linnen kap",
+          "price": "€680",
+          "cta": "Informeer",
+          "alt": "De Halo staande lamp met geborstelde messing steel en linnen kap"
+        },
+        "product4": {
+          "category": "Tafels",
+          "name": "Plank Eettafel",
+          "materials": "Massief eikenhout · zitplaatsen voor zes tot acht",
+          "price": "€2.460",
+          "cta": "Informeer",
+          "alt": "De Plank eettafel in massief eikenhout met tapse poten"
+        }
+      }
+    },
+    "process": {
+      "eyebrow": "HOE WIJ WERKEN",
+      "title": "Een overwogen aanpak, van eerste gesprek tot eindresultaat.",
+      "lead": "Elk project begint met het begrijpen van uw ruimte, behoeften en doelen. Het exacte proces hangt af van de dienst die u kiest, van gericht advies tot compleet interieurontwerp en inkoop ondersteuning.",
+      "steps": {
+        "step1": {
+          "number": "01",
+          "title": "Adviesgesprek & Brief",
+          "description": "We beginnen met het begrijpen van uw ruimte, levensstijl, voorkeuren en doelen, en verduidelijken vervolgens de omvang van de dienst die het beste bij uw project past."
+        },
+        "step2": {
+          "number": "02",
+          "title": "Concept & Ontwerp",
+          "description": "Afhankelijk van uw pakket ontwikkelen we de ontwerprichting, indeling, kleuren, materialen, meubels, verlichting en 3D-visualisaties die nodig zijn om het concept samen te brengen."
+        },
+        "step3": {
+          "number": "03",
+          "title": "Selectie & Inkoop",
+          "description": "Voor pakketten die winkelondersteuning omvatten, ontwikkelen we de productselectie, boodschappenlijst en inkoopbegeleiding, met volledige inkoopbeheer beschikbaar via Design & Shop en Signature Home."
+        },
+        "step4": {
+          "number": "04",
+          "title": "Finale Styling",
+          "description": "Waar inbegrepen in de geselecteerde dienst, coördineren we de laatste fasen van het project en brengen we de gekozen meubels, verlichting en details samen in een samenhangend interieur."
+        }
+      }
+    },
+    "studio": {
+      "eyebrow": "DE ONTWERPER",
+      "title": "Geleid door Marit Sørensen",
+      "body": "Met jarenlange ervaring in het creëren van overwogen residentiële interieurs, benadert Marit elk project als een samenwerking tussen architectuur, materialiteit en de ritmes van het dagelijks leven. Gevestigd in Nederland, werkt het atelier met klanten die waarde hechten aan vakmanschap, natuurlijke materialen en ruimtes ontworpen rond hoe ze daadwerkelijk leven."
+    },
+    "contact": {
+      "eyebrow": "NEEM CONTACT OP",
+      "title": "Start uw project",
+      "lead": "Of u nu gericht advies nodig heeft voor één kamer of compleet interieurontwerp voor uw hele huis, wij zijn er om te helpen. Neem contact op om uw project te bespreken en te ontdekken welke dienst bij uw behoeften past.",
+      "gateway": {
+        "note": "Voor gedetailleerde projectaanvragen, gebruik ons aanvraagformulier voor adviesgesprekken om uw visie, ruimtedetails en voorkeursdienst te delen.",
+        "cta": "START UW AANVRAAG"
+      }
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "Klaproos Interieur — Interieur Ontwerp & Meubel Atelier",
+      "description": "Klaproos Interieur is een interieur ontwerp en meubel atelier dat warme, tactiele, architectonische woningen creëert. Van complete woning inrichting tot maatwerkmeubels."
+    },
+    "services": {
+      "title": "Diensten — Klaproos Interieur | Interieur Ontwerp Nederland",
+      "description": "Ontdek onze 7 interieur ontwerp diensten: van online advies tot complete woning inrichting. Professioneel interieur advies in heel Nederland."
+    },
+    "consultation": {
+      "title": "Adviesgesprek Aanvragen — Klaproos Interieur",
+      "description": "Vertel ons over uw interieur project. Vraag een adviesgesprek aan bij Klaproos Interieur — professionele interieur ontwerp diensten."
+    }
+  }
+}

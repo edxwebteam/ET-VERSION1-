@@ -1,0 +1,16 @@
+- [x] CSS styles for `.footer__kvk` section added to `css/style.css`
+- [x] KVK section added to `index.html` (root, Dutch)
+- [x] KVK section added to `about.html` (root, Dutch)
+- [x] KVK section added to `service.html` (root, Dutch)
+- [x] KVK section added to `nl/index.html`
+- [x] KVK section added to `nl/about.html`
+- [x] KVK section added to `nl/service.html`
+- [x] KVK section added to `en/index.html`
+- [x] KVK section added to `en/about.html`
+- [x] KVK section added to `en/service.html`
+- [x] KVK section added to `fa/index.html`
+- [x] KVK section added to `fa/about.html`
+- [x] KVK section added to `fa/service.html`
+- [x] Consultation pages verified to NOT contain KVK section
+- [x] Minified CSS regenerated successfully
+- [x] Changes pushed to GitHub

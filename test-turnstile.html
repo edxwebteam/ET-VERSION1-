@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست Turnstile CAPTCHA</title>
+    <style>
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+        }
+        .captcha-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: #fafafa;
+            border: 2px dashed #ccc;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .success {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+        .error {
+            background: #ffebee;
+            border-color: #f44336;
+            color: #c62828;
+        }
+        button {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #1976d2;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+    <!-- Cloudflare Turnstile Script -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 تست Cloudflare Turnstile CAPTCHA</h1>
+        
+        <div class="status" id="status">
+            <strong>وضعیت:</strong> در حال بارگذاری...
+        </div>
+
+        <div class="captcha-container">
+            <p><strong>محل نمایش CAPTCHA:</strong></p>
+            <!-- Cloudflare Turnstile Widget -->
+            <div class="cf-turnstile" 
+                 id="turnstile-widget"
+                 data-sitekey="0x4AAAAAAFZI2BSYdierHXo5"
+                 data-theme="light"
+                 data-callback="onTurnstileSuccess"
+                 data-error-callback="onTurnstileError"
+                 data-size="normal"></div>
+            
+            <p style="margin-top: 15px; color: #666; font-size: 14px;">
+                اگر ویجت CAPTCHA بالا نمایش داده نشد، یعنی مشکل وجود دارد.
+            </p>
+        </div>
+
+        <div id="result"></div>
+
+        <button onclick="testAPI()">تست ارسال به API</button>
+
+        <div style="margin-top: 30px; padding: 15px; background: #f9f9f9; border-radius: 4px;">
+            <h3>اطلاعات فنی:</h3>
+            <ul style="text-align: right; line-height: 2;">
+                <li><strong>Site Key:</strong> <code>0x4AAAAAAFZI2BSYdierHXo5</code></li>
+                <li><strong>API Endpoint:</strong> <code>https://klaproosinterieur.nl/api/consultation</code></li>
+                <li><strong>Turnstile Script:</strong> <span id="scriptStatus">بررسی...</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let turnstileToken = null;
+
+        // Check if Turnstile script loaded
+        setTimeout(() => {
+            const scriptStatus = document.getElementById('scriptStatus');
+            if (typeof turnstile !== 'undefined') {
+                scriptStatus.innerHTML = '<span style="color: green;">✅ بارگذاری شد</span>';
+                updateStatus('✅ اسکریپت Turnstile بارگذاری شد. منتظر نمایش ویجت...', 'info');
+            } else {
+                scriptStatus.innerHTML = '<span style="color: red;">❌ بارگذاری نشد</span>';
+                updateStatus('❌ خطا: اسکریپت Turnstile بارگذاری نشد!', 'error');
+            }
+        }, 2000);
+
+        function onTurnstileSuccess(token) {
+            turnstileToken = token;
+            updateStatus('✅ CAPTCHA با موفقیت تکمیل شد! توکن دریافت شد.', 'success');
+            console.log('Turnstile Token:', token.substring(0, 50) + '...');
+        }
+
+        function onTurnstileError(error) {
+            updateStatus('❌ خطا در بارگذاری CAPTCHA: ' + error, 'error');
+            console.error('Turnstile Error:', error);
+        }
+
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.innerHTML = '<strong>وضعیت:</strong> ' + message;
+            status.className = 'status ' + (type === 'success' ? 'success' : type === 'error' ? 'error' : '');
+        }
+
+        async function testAPI() {
+            const result = document.getElementById('result');
+            
+            if (!turnstileToken) {
+                result.innerHTML = '<div class="status error">ابتدا CAPTCHA را تکمیل کنید!</div>';
+                return;
+            }
+
+            result.innerHTML = '<div class="status">در حال ارسال درخواست...</div>';
+
+            const testData = {
+                name: "علی رضایی (تست)",
+                email: "test@example.com",
+                phone: "+31612345678",
+                service: "Online Interior Advice",
+                projectDescription: "این یک درخواست تست است برای بررسی عملکرد سیستم فرم مشاوره",
+                turnstileToken: turnstileToken,
+                source: "test-page"
+            };
+
+            try {
+                const response = await fetch('https://klaproosinterieur.nl/api/consultation', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(testData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    result.innerHTML = `
+                        <div class="status success">
+                            <strong>✅ موفقیت!</strong><br>
+                            درخواست با موفقیت ارسال شد.<br>
+                            Request ID: <code>${data.requestId || 'N/A'}</code><br><br>
+                            <strong>یعنی چی؟</strong> یعنی همه چیز کار می‌کنه! ایمیل هم باید به Gmail رسیده باشه.
+                        </div>
+                    `;
+                } else {
+                    result.innerHTML = `
+                        <div class="status error">
+                            <strong>❌ خطا در ارسال</strong><br>
+                            پیام: ${data.error || 'خطای ناشناخته'}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="status error">
+                        <strong>❌ خطای شبکه</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // Initial status
+        updateStatus('صفحه بارگذاری شد. منتظر بارگذاری Turnstile...', 'info');
+    </script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Klaproos Interieur — Reviews CMS</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Auth Gate (Login or First-Run Setup) -->
+  <div class="adm-auth-shell" id="admAuthShell" hidden>
+    <div class="adm-auth-card">
+      <div class="adm-auth-brand">
+        <img src="/img/klaproos-logo.webp" alt="Klaproos Interieur" width="44" height="44">
+        <div>
+          <div class="adm-auth-brand__name">Klaproos Interieur</div>
+          <div class="adm-auth-brand__sub">Customer Reviews CMS</div>
+        </div>
+      </div>
+
+      <!-- First-run setup form (shown only when KLAPROOS_ADMIN_PASSWORD is not set and no password hash exists yet) -->
+      <form id="admSetupForm" class="adm-auth-form" hidden novalidate>
+        <h1 class="adm-auth-title">Initialize Administrator</h1>
+        <p class="adm-auth-lead">
+          Configure the initial password for administrator account <strong>klaproos0011</strong>. For production deployments, you can also set the <code>KLAPROOS_ADMIN_PASSWORD</code> environment secret.
+        </p>
+
+        <div class="adm-field">
+          <label class="adm-label" for="setupUsername">Username</label>
+          <input class="adm-input" id="setupUsername" type="text" value="klaproos0011" readonly>
+        </div>
+
+        <div class="adm-field">
+          <label class="adm-label" for="setupPassword">New Password (min 10 characters)</label>
+          <input class="adm-input" id="setupPassword" type="password" autocomplete="new-password" minlength="10" required>
+        </div>
+
+        <div class="adm-field">
+          <label class="adm-label" for="setupPasswordConfirm">Confirm Password</label>
+          <input class="adm-input" id="setupPasswordConfirm" type="password" autocomplete="new-password" minlength="10" required>
+        </div>
+
+        <div class="adm-alert adm-alert--error" id="setupError" hidden role="alert"></div>
+
+        <button class="adm-btn adm-btn--primary adm-btn--full" type="submit" id="setupSubmitBtn">
+          Save Password &amp; Sign In
+        </button>
+      </form>
+
+      <!-- Standard Login Form -->
+      <form id="admLoginForm" class="adm-auth-form" hidden novalidate>
+        <h1 class="adm-auth-title">Administrator Sign In</h1>
+        <p class="adm-auth-lead">Sign in to moderate client reviews, feature testimonials, and manage published feedback.</p>
+
+        <div class="adm-field">
+          <label class="adm-label" for="loginUsername">Username</label>
+          <input class="adm-input" id="loginUsername" name="username" type="text" autocomplete="username" placeholder="klaproos0011" required>
+        </div>
+
+        <div class="adm-field">
+          <label class="adm-label" for="loginPassword">Password</label>
+          <input class="adm-input" id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+        </div>
+
+        <div class="adm-alert adm-alert--error" id="loginError" hidden role="alert"></div>
+
+        <button class="adm-btn adm-btn--primary adm-btn--full" type="submit" id="loginSubmitBtn">
+          Sign In to Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Authenticated Dashboard Workspace -->
+  <div class="adm-app" id="admApp" hidden>
+    <header class="adm-topbar">
+      <div class="adm-topbar__brand">
+        <img src="/img/klaproos-logo.webp" alt="Klaproos" width="36" height="36">
+        <div>
+          <span class="adm-topbar__title">Klaproos Reviews CMS</span>
+          <span class="adm-topbar__meta" id="admAdminBadge">klaproos0011</span>
+        </div>
+      </div>
+
+      <div class="adm-topbar__actions">
+        <a href="/" class="adm-btn adm-btn--ghost" target="_blank" rel="noopener">View Website</a>
+        <button type="button" class="adm-btn adm-btn--secondary" id="admRefreshBtn">Refresh</button>
+        <button type="button" class="adm-btn adm-btn--ghost" id="admLogoutBtn">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="adm-main">
+      <!-- Dashboard KPI Overview -->
+      <section class="adm-kpi-grid" aria-label="Review overview statistics">
+        <div class="adm-kpi-card">
+          <div class="adm-kpi-label">Total Reviews</div>
+          <div class="adm-kpi-value" id="kpiTotal">0</div>
+        </div>
+        <div class="adm-kpi-card">
+          <div class="adm-kpi-label">Published</div>
+          <div class="adm-kpi-value adm-kpi-value--green" id="kpiPublished">0</div>
+        </div>
+        <div class="adm-kpi-card">
+          <div class="adm-kpi-label">Pending Approval</div>
+          <div class="adm-kpi-value adm-kpi-value--amber" id="kpiPending">0</div>
+        </div>
+        <div class="adm-kpi-card">
+          <div class="adm-kpi-label">Rejected</div>
+          <div class="adm-kpi-value adm-kpi-value--red" id="kpiRejected">0</div>
+        </div>
+        <div class="adm-kpi-card">
+          <div class="adm-kpi-label">Average Rating</div>
+          <div class="adm-kpi-value" id="kpiAvg">0.0</div>
+        </div>
+        <div class="adm-kpi-card">
+          <div class="adm-kpi-label">5-Star Reviews</div>
+          <div class="adm-kpi-value" id="kpiFiveStar">0</div>
+        </div>
+      </section>
+
+      <!-- Recent Submissions Strip -->
+      <section class="adm-panel adm-recent-panel" aria-label="Recent submissions">
+        <div class="adm-panel__head">
+          <h2>Recent Submissions</h2>
+          <span class="adm-panel__sub" id="admDemoNotice"></span>
+        </div>
+        <div class="adm-recent-list" id="admRecentList"></div>
+      </section>
+
+      <!-- Search, Filters & Table -->
+      <section class="adm-panel" aria-label="Review management">
+        <div class="adm-panel__head">
+          <h2>Review Management</h2>
+          <div class="adm-status-tabs" role="tablist" aria-label="Quick status filter">
+            <button type="button" class="adm-tab is-active" data-status="">All</button>
+            <button type="button" class="adm-tab" data-status="PENDING">Pending</button>
+            <button type="button" class="adm-tab" data-status="APPROVED">Approved</button>
+            <button type="button" class="adm-tab" data-status="REJECTED">Rejected</button>
+            <button type="button" class="adm-tab" data-status="HIDDEN">Hidden</button>
+          </div>
+        </div>
+
+        <div class="adm-filters">
+          <input class="adm-input adm-filter-search" id="filterQuery" type="search" placeholder="Search customer name, city, or review text...">
+
+          <select class="adm-select" id="filterRating" aria-label="Filter by rating">
+            <option value="">All Ratings</option>
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+          </select>
+
+          <select class="adm-select" id="filterLanguage" aria-label="Filter by language">
+            <option value="">All Languages</option>
+            <option value="nl">Dutch (nl)</option>
+            <option value="en">English (en)</option>
+            <option value="fa">Persian (fa)</option>
+          </select>
+
+          <select class="adm-select" id="filterDemo" aria-label="Filter by demo flag">
+            <option value="">All Records</option>
+            <option value="0">Customer Submissions</option>
+            <option value="1">Initial Demo Content</option>
+          </select>
+
+          <input class="adm-input adm-filter-date" id="filterDateFrom" type="date" aria-label="From date">
+          <input class="adm-input adm-filter-date" id="filterDateTo" type="date" aria-label="To date">
+
+          <select class="adm-select" id="filterSort" aria-label="Sort reviews">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="highest">Highest Rating</option>
+            <option value="lowest">Lowest Rating</option>
+          </select>
+        </div>
+
+        <div class="adm-alert adm-alert--success" id="admToastSuccess" hidden role="status"></div>
+        <div class="adm-alert adm-alert--error" id="admToastError" hidden role="alert"></div>
+
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Rating</th>
+                <th>Review</th>
+                <th>Lang</th>
+                <th>Status</th>
+                <th>Featured</th>
+                <th>Date</th>
+                <th class="adm-th-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admTableBody">
+              <tr><td colspan="8" class="adm-table-empty">Loading reviews…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="adm-pagination" id="admPagination">
+          <span class="adm-pagination__info" id="admPaginationInfo"></span>
+          <div class="adm-pagination__btns">
+            <button type="button" class="adm-btn adm-btn--secondary" id="admPrevPage">Previous</button>
+            <button type="button" class="adm-btn adm-btn--secondary" id="admNextPage">Next</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- View Details Modal -->
+  <div class="adm-modal-backdrop" id="admViewModal" hidden>
+    <div class="adm-modal" role="dialog" aria-modal="true" aria-labelledby="viewModalTitle">
+      <div class="adm-modal__head">
+        <h2 id="viewModalTitle">Review Details</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="admViewModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="adm-modal__body" id="admViewModalBody"></div>
+      <div class="adm-modal__foot">
+        <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="admViewModal">Close</button>
+        <button type="button" class="adm-btn adm-btn--primary" id="admViewToEditBtn">Edit Review</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Review Modal -->
+  <div class="adm-modal-backdrop" id="admEditModal" hidden>
+    <div class="adm-modal adm-modal--wide" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="adm-modal__head">
+        <h2 id="editModalTitle">Edit Review</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="admEditModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="admEditForm" novalidate>
+        <div class="adm-modal__body">
+          <input type="hidden" id="editReviewId">
+
+          <div class="adm-form-grid">
+            <div class="adm-field">
+              <label class="adm-label" for="editCustomerName">Customer Name *</label>
+              <input class="adm-input" id="editCustomerName" type="text" required minlength="2" maxlength="80">
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="editCustomerCity">Customer City</label>
+              <input class="adm-input" id="editCustomerCity" type="text" maxlength="80">
+            </div>
+          </div>
+
+          <div class="adm-form-grid adm-form-grid--3">
+            <div class="adm-field">
+              <label class="adm-label" for="editRating">Rating (1–5) *</label>
+              <select class="adm-select" id="editRating" required>
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="editLanguage">Language *</label>
+              <select class="adm-select" id="editLanguage" required>
+                <option value="nl">Dutch (nl)</option>
+                <option value="en">English (en)</option>
+                <option value="fa">Persian (fa)</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="editStatus">Publication Status *</label>
+              <select class="adm-select" id="editStatus" required>
+                <option value="PENDING">PENDING</option>
+                <option value="APPROVED">APPROVED</option>
+                <option value="REJECTED">REJECTED</option>
+                <option value="HIDDEN">HIDDEN</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="adm-field">
+            <label class="adm-label" for="editReviewText">Review Text *</label>
+            <textarea class="adm-textarea" id="editReviewText" rows="4" required minlength="5" maxlength="2000"></textarea>
+          </div>
+
+          <div class="adm-checks-row">
+            <label class="adm-checkbox">
+              <input type="checkbox" id="editIsFeatured">
+              <span>Featured Review (prioritized in homepage carousel)</span>
+            </label>
+            <label class="adm-checkbox">
+              <input type="checkbox" id="editIsVerified">
+              <span>Verified Client</span>
+            </label>
+          </div>
+
+          <div class="adm-alert adm-alert--error" id="editFormError" hidden role="alert"></div>
+        </div>
+        <div class="adm-modal__foot">
+          <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="admEditModal">Cancel</button>
+          <button type="submit" class="adm-btn adm-btn--primary" id="editSaveBtn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div class="adm-modal-backdrop" id="admConfirmModal" hidden>
+    <div class="adm-modal adm-modal--sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="adm-modal__head">
+        <h2 id="confirmTitle">Confirm Action</h2>
+        <button type="button" class="adm-modal__close" data-close-modal="admConfirmModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="adm-modal__body">
+        <p id="confirmMessage"></p>
+      </div>
+      <div class="adm-modal__foot">
+        <button type="button" class="adm-btn adm-btn--secondary" data-close-modal="admConfirmModal">Cancel</button>
+        <button type="button" class="adm-btn adm-btn--danger" id="confirmProceedBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

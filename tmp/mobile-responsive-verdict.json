@@ -1,0 +1,22 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "issue": "HTML Syntax Error in fa/index.html",
+      "description": "Lines 1528 and 1538 contain mismatched HTML tags: `<h4>استودیو</h3>` and `<h4>کشف کنید</h3>`. Opening tags are h4, closing tags are h3. Must fix to matching pairs before merge."
+    },
+    {
+      "issue": "Font-family Removed Without Validation",
+      "description": "fa/index.html and fa/consultation.html removed Vazirmatn direct font link import. Moved declaration to inline CSS with fallback `'Vazirmatn', var(--sans)`. If Vazirmatn is not preloaded in shared CSS, Persian text will render in system sans-serif instead. Verify Vazirmatn is available in style.min.css."
+    },
+    {
+      "issue": "Language Navigation URLs Require Verification",
+      "description": "fa/about.html changed language links from absolute paths (`/en/about.html`, `/fa/about.html`) to relative paths (`../en/about.html`, `../fa/about.html`). Must verify that fa/about.html exists at the expected path and that relative paths resolve correctly from all Persian pages."
+    },
+    {
+      "issue": "Carousel Breakpoint Edge Cases Untested",
+      "description": "CSS defines breakpoints at 360px, 430px, 480px, and 768px for mobile responsive changes. Commit messages cite testing at 320, 360, 375, 430px but do not mention 480px. Gaps between breakpoints (e.g., 361–429px, 431–479px) may exhibit untested layout behavior. Verify comprehensive testing across the full 320–768px range."
+    }
+  ],
+  "reviewDoc": "/tmp/mobile-responsive-review.md"
+}

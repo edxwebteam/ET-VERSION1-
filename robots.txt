@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /functions/
+Disallow: /test-consultation.html
+Disallow: /consultation-emailjs.html
+Disallow: /consultation-formsubmit.html
+
+Sitemap: https://klaproosinterieur.nl/sitemap.xml

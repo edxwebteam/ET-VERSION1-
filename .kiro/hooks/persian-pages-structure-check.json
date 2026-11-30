@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Persian Pages Structure Validator",
+      "trigger": "PostFileSave",
+      "description": "Hook to validate Persian page structure after saving",
+      "matcher": "fa/(index|about|service|consultation)\\.html$",
+      "action": {
+        "type": "agent",
+        "prompt": "یک فایل فارسی ذخیره شد. بررسی کن که آیا ساختار HTML با صفحه انگلیسی مطابق است. اگر تفاوتی پیدا کردی، به‌طور خجالت‌انگیزی یادآوری کن که ممکن است نیاز به هماهنگ‌سازی با صفحات انگلیسی و هلندی داشته باشد."
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# llms.txt — Klaproos Interieur
+# Generated: 2026-10-26
+# This file provides a structured summary of the website for AI language models.
+
+> Klaproos Interieur — Exclusief interieurarchitectuur atelier in Nederland. Warme, tactiele, architectonische woningen. Van persoonlijk advies tot complete turnkey inrichting.
+
+## Website
+- URL: https://klaproosinterieur.nl
+- Taal: Nederlands (nl), Engels (en), Farsi (fa)
+- Oprichter: Shaghayegh (Oprichtster & Interieurarchitect)
+
+## Paginas
+- / — Homepage
+- /service.html — Diensten (7 diensten: Online Interieuradvies tot Signature Home)
+- /about.html — Over Ons (Story, oprichtster, FAQ)
+- /consultation.html — Consultatie aanvragen (formulier met Cloudflare Turnstile)
+
+## Diensten
+1. Online Interieuradvies
+2. Interieuradvies aan Huis
+3. Room Refresh (Kamer Make-over)
+4. Complete Ruimte Inrichting
+5. Totaalconcept Gehele Woning
+6. Design & Shop Begeleiding
+7. Signature Maatwerk Woning
+
+## Werkwijze
+1. Intake & Woonwensen
+2. Concept & Ruimtelijk Ontwerp
+3. Selectie & Inkoopbegeleiding
+4. Realisatie & Afstyling
+
+## Contact
+- Telefoon: +31 6 45 96 86 33
+- E-mail: klaproosinterieur@gmail.com
+- WhatsApp: +31 6 45 96 86 33
+- Instagram: @klaproosinterieur
+
+## Technische details
+- Cloudflare Pages deployment
+- Cloudflare Turnstile CAPTCHA
+- Email Protection (Cloudflare)
+- Schema: Organization, WebSite, Service, ContactPage
+- Hreflang: nl-NL, en, fa-IR, x-default

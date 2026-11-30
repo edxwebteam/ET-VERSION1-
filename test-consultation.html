@@ -1,0 +1,363 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Consultation Form — Klaproos Interieur</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      line-height: 1.6;
+      background: #FAF8F5;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+      font-size: 24px;
+      color: #3B342E;
+      margin-bottom: 10px;
+    }
+    
+    .notice {
+      background: #FFF4E6;
+      border-left: 3px solid #C6A56A;
+      padding: 15px;
+      margin-bottom: 30px;
+      font-size: 14px;
+      color: #7A7465;
+    }
+    
+    .field {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #7A7465;
+      font-weight: 600;
+    }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #DCD5CC;
+      border-radius: 2px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #C6A56A;
+    }
+    
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    
+    .char-count {
+      font-size: 11px;
+      color: #A8A292;
+      margin-top: 4px;
+    }
+    
+    button {
+      background: #3B342E;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 2px;
+      width: 100%;
+      transition: background 0.3s;
+    }
+    
+    button:hover {
+      background: #C6A56A;
+    }
+    
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .error {
+      color: #D32F2F;
+      font-size: 13px;
+      margin-top: 5px;
+      display: none;
+    }
+    
+    .error.active {
+      display: block;
+    }
+    
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 4px;
+      display: none;
+    }
+    
+    .result.success {
+      background: #E8F5E9;
+      border-left: 3px solid #4CAF50;
+      color: #2E7D32;
+      display: block;
+    }
+    
+    .result.error {
+      background: #FFEBEE;
+      border-left: 3px solid #F44336;
+      color: #C62828;
+      display: block;
+    }
+    
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .loading.active {
+      display: block;
+    }
+    
+    .spinner {
+      border: 3px solid #EFECE6;
+      border-top: 3px solid #C6A56A;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .required {
+      color: #C6A56A;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Test Consultation Form</h1>
+    
+    <div class="notice">
+      <strong>⚠️ TEST MODE:</strong><br>
+      This is a simplified test form. Turnstile CAPTCHA is bypassed for testing.
+      In production, use the real consultation.html with proper CAPTCHA.
+    </div>
+    
+    <form id="testForm">
+      <div class="field">
+        <label for="name">Full Name <span class="required">*</span></label>
+        <input type="text" id="name" name="name" required minlength="2" maxlength="100" placeholder="Anna Jansen">
+        <div class="error" id="name-error"></div>
+      </div>
+      
+      <div class="field">
+        <label for="phone">Phone Number <span class="required">*</span></label>
+        <input type="tel" id="phone" name="phone" required placeholder="+31 6 12345678">
+        <div class="error" id="phone-error"></div>
+      </div>
+      
+      <div class="field">
+        <label for="email">Email Address <span class="required">*</span></label>
+        <input type="email" id="email" name="email" required maxlength="254" placeholder="you@example.com">
+        <div class="error" id="email-error"></div>
+      </div>
+      
+      <div class="field">
+        <label for="service">Service Type <span class="required">*</span></label>
+        <select id="service" name="service" required>
+          <option value="">Select a service…</option>
+          <option value="Online Interior Advice">Online Interior Advice</option>
+          <option value="Home Visit Advice">Home Visit Advice</option>
+          <option value="Room Refresh">Room Refresh</option>
+          <option value="Complete Room">Complete Room</option>
+          <option value="Whole Home">Whole Home</option>
+          <option value="Design & Shop">Design & Shop</option>
+          <option value="Signature Home">Signature Home</option>
+        </select>
+        <div class="error" id="service-error"></div>
+      </div>
+      
+      <div class="field">
+        <label for="contactMethod">Preferred Contact Method</label>
+        <select id="contactMethod" name="contactMethod">
+          <option value="">No preference</option>
+          <option value="email">Email</option>
+          <option value="phone">Phone</option>
+          <option value="whatsapp">WhatsApp</option>
+        </select>
+      </div>
+      
+      <div class="field">
+        <label for="description">Project Description <span class="required">*</span></label>
+        <textarea id="description" name="projectDescription" required minlength="10" maxlength="3000" placeholder="Tell us about your project..."></textarea>
+        <div class="char-count"><span id="desc-count">0</span> / 3000</div>
+        <div class="error" id="description-error"></div>
+      </div>
+      
+      <div class="field">
+        <label for="budget">Approximate Budget</label>
+        <select id="budget" name="budget">
+          <option value="">Prefer not to say</option>
+          <option value="under-10k">Under €10,000</option>
+          <option value="10k-25k">€10,000 – €25,000</option>
+          <option value="25k-50k">€25,000 – €50,000</option>
+          <option value="50k-100k">€50,000 – €100,000</option>
+          <option value="100k-plus">€100,000+</option>
+        </select>
+      </div>
+      
+      <div class="field">
+        <label for="timing">Project Timeline</label>
+        <select id="timing" name="timing">
+          <option value="">Not sure yet</option>
+          <option value="immediate">Ready to start immediately</option>
+          <option value="1-3-months">Within 1-3 months</option>
+          <option value="3-6-months">Within 3-6 months</option>
+          <option value="6-plus-months">6+ months</option>
+          <option value="planning">Just planning / exploring</option>
+        </select>
+      </div>
+      
+      <div class="field">
+        <label for="notes">Additional Notes</label>
+        <textarea id="notes" name="notes" maxlength="3000" placeholder="Any other information..."></textarea>
+        <div class="char-count"><span id="notes-count">0</span> / 3000</div>
+      </div>
+      
+      <button type="submit" id="submitBtn">Send Test Request</button>
+    </form>
+    
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Sending request...</p>
+    </div>
+    
+    <div class="result" id="result"></div>
+  </div>
+  
+  <script>
+    const form = document.getElementById('testForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const loading = document.getElementById('loading');
+    const result = document.getElementById('result');
+    const descField = document.getElementById('description');
+    const notesField = document.getElementById('notes');
+    const descCount = document.getElementById('desc-count');
+    const notesCount = document.getElementById('notes-count');
+    
+    // Character counters
+    descField.addEventListener('input', () => {
+      descCount.textContent = descField.value.length;
+    });
+    
+    notesField.addEventListener('input', () => {
+      notesCount.textContent = notesField.value.length;
+    });
+    
+    // Form submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Clear previous results
+      result.className = 'result';
+      result.textContent = '';
+      
+      // Show loading
+      form.style.display = 'none';
+      loading.classList.add('active');
+      
+      // Prepare data
+      const formData = {
+        name: document.getElementById('name').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        service: document.getElementById('service').value,
+        contactMethod: document.getElementById('contactMethod').value || undefined,
+        projectDescription: document.getElementById('description').value.trim(),
+        budget: document.getElementById('budget').value || undefined,
+        timing: document.getElementById('timing').value || undefined,
+        notes: document.getElementById('notes').value.trim() || undefined,
+        turnstileToken: 'TEST_MODE_BYPASS', // Bypass in test mode
+        source: 'test-form'
+      };
+      
+      try {
+        const response = await fetch('/api/consultation', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+        
+        const data = await response.json();
+        
+        // Hide loading
+        loading.classList.remove('active');
+        form.style.display = 'block';
+        
+        if (response.ok && data.success) {
+          result.className = 'result success';
+          result.innerHTML = `
+            <strong>✅ Success!</strong><br>
+            Consultation request sent successfully.<br>
+            Check the email at: klaproosinterieur@gmail.com
+          `;
+          form.reset();
+          descCount.textContent = '0';
+          notesCount.textContent = '0';
+        } else {
+          result.className = 'result error';
+          result.innerHTML = `
+            <strong>❌ Error</strong><br>
+            ${data.error || 'Something went wrong'}
+          `;
+        }
+      } catch (error) {
+        loading.classList.remove('active');
+        form.style.display = 'block';
+        result.className = 'result error';
+        result.innerHTML = `
+          <strong>❌ Network Error</strong><br>
+          ${error.message}<br><br>
+          <small>Make sure the backend is running and CORS is configured.</small>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

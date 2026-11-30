@@ -1,0 +1,18 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "klaproos-interieur"
+compatibility_date = "2024-01-01"
+
+# This is a Cloudflare Pages project with Functions
+# Deploy using: wrangler pages deploy dist --project-name=klaproos-interieur --branch=main
+pages_build_output_dir = "dist"
+
+# Environment variables (set these via wrangler secret put or dashboard)
+# GEMINI_API_KEY = "your_gemini_api_key"
+# TURNSTILE_SECRET_KEY = "your_turnstile_secret_key"
+# EMAIL_API_KEY = "your_resend_api_key"
+# EMAIL_FROM = "noreply@klaproosinterieur.nl"
+# CONTACT_TO_EMAIL = "klaproosinterieur@gmail.com"
+
+# Observability
+[observability]
+enabled = true
